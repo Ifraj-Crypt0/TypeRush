@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ifraj | Typing Arena</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #e5e5e5;
+      --card: #f7f7f7;
+      --text: #2d2d2d;
+      --accent: #ff7a00;
+      --accent-2: #ff9633;
+      --correct: #2ecc71;
+      --wrong: #e74c3c;
+      --muted: #555;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      transition: 0.25s ease;
+    }
+
+    #app{
+      width:100%;
+      max-width:880px;
+      background:var(--card);
+      border-radius:14px;
+      padding:28px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.08);
+      transform: translateY(0);
+      animation: appear .35s ease;
+    }
+
+    @keyframes appear{
+      from {opacity:0; transform: translateY(8px) scale(.995)}
+      to {opacity:1; transform: translateY(0) scale(1)}
+    }
+
+    #title{
+      color:var(--accent);
+      font-size:1.6rem;
+      font-weight:700;
+      margin:0 0 14px 0;
+    }
+
+    #meta {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:16px;
+      font-size:0.95rem;
+      color:var(--muted);
+    }
+
+    #test-line{
+      width:100%;
+      min-height:64px;
+      background:transparent;
+      border-radius:8px;
+      padding:18px;
+      font-size:1.15rem;
+      line-height:1.6;
+      color:var(--text);
+      border:2px dashed rgba(0,0,0,0.04);
+      transition: box-shadow .18s ease, transform .18s ease;
+    }
+    #test-line span{
+      white-space:pre-wrap;
+      transition: transform .08s linear, color .08s linear;
+      display:inline-block;
+      padding:0 1px;
+      transform-origin:center;
+    }
+    #test-line span.correct{ color: var(--correct); transform: translateY(-2px) scale(1.02); }
+    #test-line span.wrong{ color: var(--wrong); transform: translateY(0px) scale(.98); opacity:.95; }
+
+    /* small caret indicator on the next-char */
+    #test-line span.next {
+      box-shadow: inset 0 -3px 0 var(--accent);
+      border-radius:2px;
+    }
+
+    #typing-input {
+      width:100%;
+      margin-top:12px;
+      padding:12px 14px;
+      font-size:1rem;
+      border-radius:10px;
+      border:2px solid var(--accent);
+      outline:none;
+      background:#fff;
+      color:var(--text);
+      transition: box-shadow .12s ease, border-color .12s ease;
+    }
+    #typing-input:focus{
+      box-shadow:0 6px 18px rgba(255,122,0,0.12);
+      border-color:var(--accent-2);
+    }
+
+    #controls{
+      display:flex;
+      gap:12px;
+      margin-top:16px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    button{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-family:'JetBrains Mono',monospace;
+      font-size:0.95rem;
+      transition: transform .12s ease, background .12s;
+    }
+    button.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:2px solid var(--accent);
+    }
+    button:hover{ transform: translateY(-3px) }
+    #result{ margin-top:14px; font-size:1.05rem; color:var(--text) }
+    #history{ margin-top:14px; font-size:0.95rem; color:var(--muted) }
+
+    /* small responsive tweak */
+    @media (max-width:520px){
+      #title{font-size:1.3rem}
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div id="title">Ifraj’s Typing Arena</div>
+    <div id="meta">
+   
+      <div id="hint">Press Start, then type — timer starts on first keypress</div>
+    </div>
+
+    <div id="test-line" aria-live="polite"></div>
+
+    <input id="typing-input" type="text" placeholder="Start typing here..." disabled autocomplete="off" autocorrect="off" spellcheck="false" />
+
+    <div id="controls">
+      <button id="start-btn">Start</button>
+      <button id="reset-btn" class="secondary">Reset</button>
+      <button id="history-btn" class="secondary">Show History</button>
+    </div>
+
+    <div id="result"></div>
+    <div id="history"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
